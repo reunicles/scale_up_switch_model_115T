@@ -1,199 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" font-family="Consolas, monospace">
-  <defs>
-    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
-    </marker>
-    <marker id="ap" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#ec4899"/>
-    </marker>
-  </defs>
-
-  <rect width="960" height="650" fill="#f8fafc" rx="8"/>
-
-  <!-- Title -->
-  <text x="480" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Core Chiplet Internal Architecture (3nm)</text>
-  <text x="480" y="52" text-anchor="middle" font-size="11" fill="#64748b">Buffered Crossbar • 48 MB SRAM • iSLIP Scheduling • Per-core instance (×2)</text>
-
-  <!-- Outer chiplet boundary -->
-  <rect x="25" y="65" width="910" height="555" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
-
-  <!-- ===== UCIe INPUT (left side) ===== -->
-  <!-- From IO_0 -->
-  <rect x="15" y="115" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="42" y="133" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="42" y="145" text-anchor="middle" font-size="7" fill="#475569">IO_0</text>
-  <line x1="70" y1="135" x2="95" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- From IO_1 -->
-  <rect x="15" y="235" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="42" y="253" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="42" y="265" text-anchor="middle" font-size="7" fill="#475569">IO_1</text>
-  <line x1="70" y1="255" x2="95" y2="255" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- From IO_2 -->
-  <rect x="15" y="355" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="42" y="373" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="42" y="385" text-anchor="middle" font-size="7" fill="#475569">IO_2</text>
-  <line x1="70" y1="375" x2="95" y2="375" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- From IO_3 -->
-  <rect x="15" y="475" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="42" y="493" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="42" y="505" text-anchor="middle" font-size="7" fill="#475569">IO_3</text>
-  <line x1="70" y1="495" x2="95" y2="495" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- ===== B_in ARRAY (4 rows × VOQ structure) ===== -->
-  <!-- B_in from IO_0 -->
-  <rect x="95" y="95" width="240" height="80" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="215" y="113" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_in [src=IO_0]</text>
-  <!-- Sub-queues -->
-  <rect x="105" y="120" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="130" y="138" text-anchor="middle" font-size="7" fill="#831843">→IO_0</text>
-  <text x="130" y="150" text-anchor="middle" font-size="7" fill="#831843">×8 VC</text>
-  <rect x="162" y="120" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="187" y="138" text-anchor="middle" font-size="7" fill="#831843">→IO_1</text>
-  <text x="187" y="150" text-anchor="middle" font-size="7" fill="#831843">×8 VC</text>
-  <rect x="219" y="120" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="244" y="138" text-anchor="middle" font-size="7" fill="#831843">→IO_2</text>
-  <text x="244" y="150" text-anchor="middle" font-size="7" fill="#831843">×8 VC</text>
-  <rect x="276" y="120" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="301" y="138" text-anchor="middle" font-size="7" fill="#831843">→IO_3</text>
-  <text x="301" y="150" text-anchor="middle" font-size="7" fill="#831843">×8 VC</text>
-
-  <!-- B_in from IO_1 -->
-  <rect x="95" y="215" width="240" height="80" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="215" y="233" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_in [src=IO_1]</text>
-  <rect x="105" y="240" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="130" y="258" text-anchor="middle" font-size="7" fill="#831843">→IO_0</text>
-  <rect x="162" y="240" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="187" y="258" text-anchor="middle" font-size="7" fill="#831843">→IO_1</text>
-  <rect x="219" y="240" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="244" y="258" text-anchor="middle" font-size="7" fill="#831843">→IO_2</text>
-  <rect x="276" y="240" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="301" y="258" text-anchor="middle" font-size="7" fill="#831843">→IO_3</text>
-
-  <!-- B_in from IO_2 -->
-  <rect x="95" y="335" width="240" height="80" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="215" y="353" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_in [src=IO_2]</text>
-  <rect x="105" y="360" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="130" y="378" text-anchor="middle" font-size="7" fill="#831843">→IO_0</text>
-  <rect x="162" y="360" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="187" y="378" text-anchor="middle" font-size="7" fill="#831843">→IO_1</text>
-  <rect x="219" y="360" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="244" y="378" text-anchor="middle" font-size="7" fill="#831843">→IO_2</text>
-  <rect x="276" y="360" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="301" y="378" text-anchor="middle" font-size="7" fill="#831843">→IO_3</text>
-
-  <!-- B_in from IO_3 -->
-  <rect x="95" y="455" width="240" height="80" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="215" y="473" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_in [src=IO_3]</text>
-  <rect x="105" y="480" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="130" y="498" text-anchor="middle" font-size="7" fill="#831843">→IO_0</text>
-  <rect x="162" y="480" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="187" y="498" text-anchor="middle" font-size="7" fill="#831843">→IO_1</text>
-  <rect x="219" y="480" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="244" y="498" text-anchor="middle" font-size="7" fill="#831843">→IO_2</text>
-  <rect x="276" y="480" width="50" height="45" rx="2" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.5"/>
-  <text x="301" y="498" text-anchor="middle" font-size="7" fill="#831843">→IO_3</text>
-
-  <!-- B_in total label -->
-  <text x="215" y="555" text-anchor="middle" font-size="9" fill="#9d174d">B_in: 128 VOQs [src_io][dst_io][vc] • 20 MB</text>
-
-  <!-- ===== CROSSBAR ===== -->
-  <rect x="380" y="95" width="180" height="440" rx="6" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
-  <text x="470" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="white">4 × 4</text>
-  <text x="470" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Crossbar</text>
-  <text x="470" y="185" text-anchor="middle" font-size="10" fill="#fce7f3">Non-blocking</text>
-  <text x="470" y="205" text-anchor="middle" font-size="10" fill="#fce7f3">Cell-switched</text>
-  <text x="470" y="230" text-anchor="middle" font-size="10" fill="#fce7f3">1 cell/port/cycle</text>
-
-  <!-- Crossbar internal connections (visual) -->
-  <line x1="400" y1="280" x2="540" y2="340" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-  <line x1="400" y1="340" x2="540" y2="280" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-  <line x1="400" y1="300" x2="540" y2="380" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-  <line x1="400" y1="380" x2="540" y2="300" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-  <line x1="400" y1="320" x2="540" y2="400" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-  <line x1="400" y1="400" x2="540" y2="320" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-  <line x1="400" y1="360" x2="540" y2="420" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-  <line x1="400" y1="420" x2="540" y2="360" stroke="#fce7f3" stroke-width="0.5" opacity="0.6"/>
-
-  <!-- VC Priority box inside crossbar -->
-  <rect x="400" y="440" width="140" height="80" rx="3" fill="#be185d" stroke="#9d174d" stroke-width="1"/>
-  <text x="470" y="460" text-anchor="middle" font-size="9" font-weight="bold" fill="white">VC Priority</text>
-  <text x="470" y="478" text-anchor="middle" font-size="8" fill="#fce7f3">VC7 (escape) ▸ highest</text>
-  <text x="470" y="492" text-anchor="middle" font-size="8" fill="#fce7f3">VC6 (control) ▸ elevated</text>
-  <text x="470" y="506" text-anchor="middle" font-size="8" fill="#fce7f3">VC0-5 (data) ▸ normal</text>
-
-  <!-- Arrows B_in → Crossbar -->
-  <line x1="335" y1="135" x2="380" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="335" y1="255" x2="380" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="335" y1="375" x2="380" y2="365" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="335" y1="495" x2="380" y2="460" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <!-- ===== B_out ARRAY ===== -->
-  <rect x="600" y="115" width="160" height="100" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="680" y="135" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_out [→IO_0]</text>
-  <text x="680" y="155" text-anchor="middle" font-size="9" fill="#9d174d">8 VC queues</text>
-  <text x="680" y="170" text-anchor="middle" font-size="9" fill="#9d174d">5,120 cells/q</text>
-
-  <rect x="600" y="235" width="160" height="100" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="680" y="255" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_out [→IO_1]</text>
-  <text x="680" y="275" text-anchor="middle" font-size="9" fill="#9d174d">8 VC queues</text>
-  <text x="680" y="290" text-anchor="middle" font-size="9" fill="#9d174d">5,120 cells/q</text>
-
-  <rect x="600" y="355" width="160" height="100" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="680" y="375" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_out [→IO_2]</text>
-  <text x="680" y="395" text-anchor="middle" font-size="9" fill="#9d174d">8 VC queues</text>
-  <text x="680" y="410" text-anchor="middle" font-size="9" fill="#9d174d">5,120 cells/q</text>
-
-  <rect x="600" y="475" width="160" height="100" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="680" y="495" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_out [→IO_3]</text>
-  <text x="680" y="515" text-anchor="middle" font-size="9" fill="#9d174d">8 VC queues</text>
-  <text x="680" y="530" text-anchor="middle" font-size="9" fill="#9d174d">5,120 cells/q</text>
-
-  <!-- Arrows Crossbar → B_out -->
-  <line x1="560" y1="175" x2="600" y2="165" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="560" y1="270" x2="600" y2="275" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="560" y1="365" x2="600" y2="395" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="560" y1="460" x2="600" y2="510" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <!-- B_out total label -->
-  <text x="680" y="595" text-anchor="middle" font-size="9" fill="#9d174d">B_out: 32 queues [dst_io][vc] • 20 MB</text>
-
-  <!-- ===== UCIe OUTPUT (right side) ===== -->
-  <rect x="800" y="135" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="827" y="153" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="827" y="165" text-anchor="middle" font-size="7" fill="#475569">IO_0</text>
-  <line x1="760" y1="155" x2="800" y2="155" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <rect x="800" y="255" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="827" y="273" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="827" y="285" text-anchor="middle" font-size="7" fill="#475569">IO_1</text>
-  <line x1="760" y1="275" x2="800" y2="275" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <rect x="800" y="375" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="827" y="393" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="827" y="405" text-anchor="middle" font-size="7" fill="#475569">IO_2</text>
-  <line x1="760" y1="395" x2="800" y2="395" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <rect x="800" y="495" width="55" height="40" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-  <text x="827" y="513" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="827" y="525" text-anchor="middle" font-size="7" fill="#475569">IO_3</text>
-  <line x1="760" y1="515" x2="800" y2="515" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- Output arrows -->
-  <line x1="855" y1="155" x2="895" y2="155" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="855" y1="275" x2="895" y2="275" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="855" y1="395" x2="895" y2="395" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="855" y1="515" x2="895" y2="515" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <text x="910" y="155" font-size="7" fill="#475569">→ IO_0</text>
-  <text x="910" y="275" font-size="7" fill="#475569">→ IO_1</text>
-  <text x="910" y="395" font-size="7" fill="#475569">→ IO_2</text>
-  <text x="910" y="515" font-size="7" fill="#475569">→ IO_3</text>
-
-  <!-- SRAM Summary -->
-  <rect x="25" y="625" width="910" height="22" rx="3" fill="white" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="480" y="641" text-anchor="middle" font-size="10" fill="#475569">
-    <tspan font-weight="bold">SRAM:</tspan> B_in 20 MB + B_mid 8 MB + B_out 20 MB = 48 MB per Core × 2 = 96 MB total Core SRAM
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img"><title>Each crossbar lane matches inputs to outputs</title><desc>Local traffic bypasses the diagonal. Default width is 16 lanes at 128 B or 32 lanes at 64 B.</desc>
+<rect x="0" y="0" width="1200" height="600" rx="12" fill="white"/>
+<text x="600" y="37" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#00675F">115.2 Tb/s     /     SWITCH ARCHITECTURE     •     V3     /     FIGURE 04</text>
+<text x="600" y="83" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#142D46">Each crossbar lane matches inputs to outputs</text>
+<text x="600" y="120" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#142D46">Local traffic bypasses the diagonal. Default width is 16 lanes at 128 B or 32 lanes at 64 B.</text>
+<rect x="40" y="159" width="265" height="67" rx="12" fill="#E5EEFF"/>
+<text x="172.5" y="198.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Input 0   ·   3 FIFOs</text>
+<rect x="895" y="159" width="265" height="67" rx="12" fill="#DCF4EF"/>
+<text x="1027.5" y="198.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#00675F">Output 0   ·   2.5 MiB</text>
+<path d="M307 193 L387 193" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(387 193) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<path d="M812 193 L893 193" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(893 193) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="40" y="247" width="265" height="67" rx="12" fill="#E5EEFF"/>
+<text x="172.5" y="286.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Input 1   ·   3 FIFOs</text>
+<rect x="895" y="247" width="265" height="67" rx="12" fill="#DCF4EF"/>
+<text x="1027.5" y="286.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#00675F">Output 1   ·   2.5 MiB</text>
+<path d="M307 281 L387 281" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(387 281) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<path d="M812 281 L893 281" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(893 281) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="40" y="335" width="265" height="67" rx="12" fill="#E5EEFF"/>
+<text x="172.5" y="374.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Input 2   ·   3 FIFOs</text>
+<rect x="895" y="335" width="265" height="67" rx="12" fill="#DCF4EF"/>
+<text x="1027.5" y="374.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#00675F">Output 2   ·   2.5 MiB</text>
+<path d="M307 369 L387 369" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(387 369) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<path d="M812 369 L893 369" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(893 369) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="40" y="423" width="265" height="67" rx="12" fill="#E5EEFF"/>
+<text x="172.5" y="462.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Input 3   ·   3 FIFOs</text>
+<rect x="895" y="423" width="265" height="67" rx="12" fill="#DCF4EF"/>
+<text x="1027.5" y="462.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#00675F">Output 3   ·   2.5 MiB</text>
+<path d="M307 457 L387 457" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(387 457) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<path d="M812 457 L893 457" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(893 457) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="390" y="159" width="420" height="331" rx="12" fill="#EAF1F6"/>
+<text x="600" y="255.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">4 × 4 iSLIP scheduler</text>
+<text x="600" y="285.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Request → grant → accept</text>
+<text x="600" y="315.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Two iterations by default</text>
+<text x="600" y="345.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">At most one match per input / output</text>
+<text x="600" y="375.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">per lane in each tick</text>
+<text x="600" y="405.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Full outputs stop requests</text>
+<rect x="30" y="526" width="1140" height="55" rx="12" fill="#142D46"/>
+<text x="600" y="560" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="white">Banked mode can waste conflicting grants. Ideal mode lifts the input limit only.</text>
 </svg>
