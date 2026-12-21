@@ -1,197 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" font-family="Consolas, monospace">
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
-    </marker>
-    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
-    </marker>
-    <marker id="arr-pink" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#ec4899"/>
-    </marker>
-  </defs>
-
-  <rect width="1100" height="520" fill="#f8fafc" rx="8"/>
-
-  <!-- Title -->
-  <text x="550" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">End-to-End Cell Pipeline — Remote Path (IO → Core → IO)</text>
-  <text x="550" y="50" text-anchor="middle" font-size="11" fill="#64748b">Uncongested latency budget: ≤240 ns</text>
-
-  <!-- ===== INGRESS IO CHIPLET ===== -->
-  <rect x="20" y="70" width="320" height="300" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8,4"/>
-  <text x="180" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">INGRESS IO CHIPLET (5nm)</text>
-
-  <!-- SerDes/MAC -->
-  <rect x="40" y="108" width="120" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="100" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">SerDes/MAC</text>
-  <text x="100" y="145" text-anchor="middle" font-size="9" fill="#1e40af">2×224G lanes</text>
-
-  <!-- Protocol Parser -->
-  <rect x="40" y="178" width="120" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="100" y="197" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Protocol</text>
-  <text x="100" y="212" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Parser</text>
-  <text x="200" y="200" font-size="8" fill="#64748b">ESUN AFH or</text>
-  <text x="200" y="212" font-size="8" fill="#64748b">UALink Flit</text>
-
-  <!-- Cell Segmentation -->
-  <rect x="40" y="248" width="120" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="100" y="267" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Cellifier</text>
-  <text x="100" y="282" text-anchor="middle" font-size="9" fill="#1e40af">→ 128B cells</text>
-  <text x="200" y="270" font-size="8" fill="#64748b">Pad UALink 64B</text>
-  <text x="200" y="282" font-size="8" fill="#64748b">flits to 128B</text>
-
-  <!-- Admission Control -->
-  <rect x="40" y="318" width="120" height="40" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="100" y="334" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Per-Port Credit</text>
-  <text x="100" y="347" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Check (L2)</text>
-
-  <!-- Arrows within ingress -->
-  <line x1="100" y1="158" x2="100" y2="178" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="100" y1="228" x2="100" y2="248" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="100" y1="298" x2="100" y2="318" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- External input arrow -->
-  <line x1="5" y1="133" x2="40" y2="133" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arr-blue)"/>
-  <text x="5" y="123" font-size="8" fill="#3b82f6">400G in</text>
-
-  <!-- Stage label -->
-  <rect x="265" y="108" width="60" height="22" rx="3" fill="#dbeafe"/>
-  <text x="295" y="123" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">20 ns</text>
-
-  <!-- ===== VOQ + S0 ===== -->
-  <rect x="175" y="380" width="130" height="75" rx="4" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="240" y="400" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Ingress VOQ</text>
-  <text x="240" y="415" text-anchor="middle" font-size="9" fill="white">[dst_io][vc]</text>
-  <text x="240" y="430" text-anchor="middle" font-size="9" fill="white">32 queues</text>
-  <text x="240" y="445" text-anchor="middle" font-size="9" fill="white">32 MB SRAM</text>
-
-  <line x1="100" y1="358" x2="100" y2="415" stroke="#475569" stroke-width="1.5"/>
-  <line x1="100" y1="415" x2="175" y2="415" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- S0 Scheduler -->
-  <rect x="320" y="385" width="90" height="60" rx="4" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="365" y="410" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350f">S0</text>
-  <text x="365" y="425" text-anchor="middle" font-size="9" fill="#78350f">iSLIP</text>
-  <text x="365" y="438" text-anchor="middle" font-size="8" fill="#92400e">credit-gated</text>
-
-  <line x1="305" y1="415" x2="320" y2="415" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="320" y="455" width="90" height="22" rx="3" fill="#fef3c7"/>
-  <text x="365" y="470" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">20 ns</text>
-
-  <!-- ===== UCIe IO→Core ===== -->
-  <rect x="430" y="385" width="85" height="60" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
-  <text x="472" y="408" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="472" y="423" text-anchor="middle" font-size="9" fill="#475569">IO→Core</text>
-  <text x="472" y="438" text-anchor="middle" font-size="8" fill="#64748b">14 cells/ns</text>
-
-  <line x1="410" y1="415" x2="430" y2="415" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="430" y="455" width="85" height="22" rx="3" fill="#f1f5f9"/>
-  <text x="472" y="470" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">40 ns</text>
-
-  <!-- ===== CORE CHIPLET ===== -->
-  <rect x="530" y="70" width="240" height="300" rx="6" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="8,4"/>
-  <text x="650" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#9d174d">CORE CHIPLET (3nm)</text>
-
-  <!-- B_in -->
-  <rect x="550" y="108" width="100" height="55" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="600" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_in</text>
-  <text x="600" y="143" text-anchor="middle" font-size="9" fill="#9d174d">128 VOQs</text>
-  <text x="600" y="155" text-anchor="middle" font-size="9" fill="#9d174d">20 MB</text>
-
-  <!-- Crossbar -->
-  <rect x="550" y="183" width="200" height="60" rx="4" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/>
-  <text x="650" y="208" text-anchor="middle" font-size="11" font-weight="bold" fill="white">4×4 Crossbar</text>
-  <text x="650" y="228" text-anchor="middle" font-size="9" fill="#fce7f3">Non-blocking • Cell-switched</text>
-
-  <!-- B_out -->
-  <rect x="650" y="108" width="100" height="55" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="700" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#831843">B_out</text>
-  <text x="700" y="143" text-anchor="middle" font-size="9" fill="#9d174d">32 queues</text>
-  <text x="700" y="155" text-anchor="middle" font-size="9" fill="#9d174d">20 MB</text>
-
-  <!-- Arrows in core -->
-  <line x1="600" y1="163" x2="600" y2="183" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="700" y1="183" x2="700" y2="163" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- S2 Scheduler -->
-  <rect x="550" y="263" width="90" height="50" rx="4" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="595" y="285" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350f">S2</text>
-  <text x="595" y="300" text-anchor="middle" font-size="9" fill="#78350f">iSLIP</text>
-
-  <rect x="550" y="323" width="90" height="22" rx="3" fill="#fce7f3"/>
-  <text x="595" y="338" text-anchor="middle" font-size="9" font-weight="bold" fill="#9d174d">20+20 ns</text>
-
-  <!-- Core stage label -->
-  <rect x="665" y="263" width="90" height="22" rx="3" fill="#fce7f3"/>
-  <text x="710" y="278" text-anchor="middle" font-size="9" font-weight="bold" fill="#9d174d">Total: 60 ns</text>
-
-  <!-- Connect UCIe to Core -->
-  <line x1="515" y1="415" x2="540" y2="415" stroke="#475569" stroke-width="1.5"/>
-  <line x1="540" y1="415" x2="540" y2="133" stroke="#475569" stroke-width="1.5"/>
-  <line x1="540" y1="133" x2="550" y2="133" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- ===== UCIe Core→IO ===== -->
-  <rect x="810" y="385" width="85" height="60" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
-  <text x="852" y="408" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">UCIe</text>
-  <text x="852" y="423" text-anchor="middle" font-size="9" fill="#475569">Core→IO</text>
-  <text x="852" y="438" text-anchor="middle" font-size="8" fill="#64748b">14 cells/ns</text>
-
-  <!-- Connect Core to UCIe -->
-  <line x1="750" y1="133" x2="770" y2="133" stroke="#475569" stroke-width="1.5"/>
-  <line x1="770" y1="133" x2="770" y2="415" stroke="#475569" stroke-width="1.5"/>
-  <line x1="770" y1="415" x2="810" y2="415" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="810" y="455" width="85" height="22" rx="3" fill="#f1f5f9"/>
-  <text x="852" y="470" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">40 ns</text>
-
-  <!-- ===== EGRESS IO CHIPLET ===== -->
-  <rect x="910" y="70" width="170" height="300" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8,4"/>
-  <text x="995" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">EGRESS IO (5nm)</text>
-
-  <!-- Egress Queue -->
-  <rect x="930" y="115" width="130" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="995" y="137" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Egress Queue</text>
-  <text x="995" y="152" text-anchor="middle" font-size="9" fill="#1e40af">per-port FIFO</text>
-
-  <!-- Reassembly -->
-  <rect x="930" y="185" width="130" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="995" y="205" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Cell</text>
-  <text x="995" y="220" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Reassembly</text>
-
-  <!-- Protocol Framing -->
-  <rect x="930" y="255" width="130" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="995" y="275" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Protocol</text>
-  <text x="995" y="290" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Framing</text>
-
-  <!-- SerDes out -->
-  <rect x="930" y="325" width="130" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="995" y="350" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">SerDes/MAC</text>
-
-  <!-- Connect UCIe to Egress -->
-  <line x1="895" y1="415" x2="920" y2="415" stroke="#475569" stroke-width="1.5"/>
-  <line x1="920" y1="415" x2="920" y2="140" stroke="#475569" stroke-width="1.5"/>
-  <line x1="920" y1="140" x2="930" y2="140" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- Arrows within egress -->
-  <line x1="995" y1="165" x2="995" y2="185" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="995" y1="235" x2="995" y2="255" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="995" y1="305" x2="995" y2="325" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- External output arrow -->
-  <line x1="1060" y1="345" x2="1090" y2="345" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arr-blue)"/>
-  <text x="1070" y="335" font-size="8" fill="#3b82f6">400G out</text>
-
-  <!-- Egress stage label -->
-  <rect x="930" y="373" width="60" height="22" rx="3" fill="#dbeafe"/>
-  <text x="960" y="388" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">40 ns</text>
-
-  <!-- ===== LOCAL BYPASS PATH ===== -->
-  <rect x="175" y="488" width="720" height="25" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="535" y="505" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">LOCAL BYPASS (same IO chiplet): 80 ns — skips Core chiplets entirely</text>
-
-  <!-- Total latency bar -->
-  <rect x="175" y="68" width="720" height="3" fill="#475569" rx="1"/>
-  <text x="535" y="63" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">TOTAL REMOTE PATH: ≤ 240 ns uncongested</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img"><title>Cell timing from admission to egress</title><desc>Example with free queues, available slots and zero additional PHY delay. Time starts at admission.</desc>
+<rect x="0" y="0" width="1200" height="600" rx="12" fill="white"/>
+<text x="600" y="37" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#00675F">115.2 Tb/s     /     SWITCH ARCHITECTURE     •     V3     /     FIGURE 02</text>
+<text x="600" y="83" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#142D46">Cell timing from admission to egress</text>
+<text x="600" y="120" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#142D46">Example with free queues, available slots and zero additional PHY delay. Time starts at admission.</text>
+<rect x="35" y="166" width="251" height="128" rx="12" fill="#EAF1F6"/>
+<text x="160.5" y="206" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">Admit</text>
+<text x="160.5" y="236" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">t = 0 ns</text>
+<text x="160.5" y="266" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Reserve destination</text>
+<rect x="328" y="166" width="251" height="128" rx="12" fill="#E5EEFF"/>
+<text x="453.5" y="206" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Dispatch</text>
+<text x="453.5" y="236" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">t = 1 ns</text>
+<text x="453.5" y="266" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Consume L1</text>
+<path d="M289 230 L325 230" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(325 230) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="621" y="166" width="251" height="128" rx="12" fill="#E5EEFF"/>
+<text x="746.5" y="206" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Crossbar</text>
+<text x="746.5" y="236" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">t = 41 ns</text>
+<text x="746.5" y="266" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Start L1 return</text>
+<path d="M582 230 L618 230" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(618 230) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="914" y="166" width="251" height="128" rx="12" fill="#E5EEFF"/>
+<text x="1039.5" y="206" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Output link</text>
+<text x="1039.5" y="236" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">t = 42 ns</text>
+<text x="1039.5" y="266" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Launch second hop</text>
+<path d="M875 230 L911 230" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(911 230) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="35" y="350" width="482" height="128" rx="12" fill="#DCF4EF"/>
+<text x="276" y="390" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#00675F">Local alternative</text>
+<text x="276" y="420" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Dispatch at 1 ns, then 80 ns locally</text>
+<text x="276" y="450" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">No core or L1 credit</text>
+<rect x="620" y="350" width="545" height="128" rx="12" fill="#FFF0D9"/>
+<text x="892.5" y="390" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#835016">Egress eligibility</text>
+<text x="892.5" y="420" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Local at 81 ns   •   Remote at 82 ns</text>
+<text x="892.5" y="450" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">Wait for sequence and a 400 Gb/s slot</text>
+<path d="M519 414 L617 414" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(617 414) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<path d="M1040 296 L1040 348" stroke="#304B62" stroke-width="3"/>
+<path transform="translate(1040 348) rotate(90)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
+<rect x="30" y="526" width="1140" height="55" rx="12" fill="#142D46"/>
+<text x="600" y="560" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="white">Eligibility precedes serialization. Source waiting adds time before admission.</text>
 </svg>

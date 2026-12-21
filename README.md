@@ -19,10 +19,9 @@ python sweep.py
 
 The last two commands regenerate [the validation table](validation_report.md),
 [raw results](results.json) and [the bandwidth sweep](sweep.csv).
-Use a fresh working branch when applying the overlay. It replaces switch_sim.py,
-README.md and validation_report.md. Keep the original switch_spec.md and diagrams
-as historical v2 design references. [Model notes](MODEL.md) take precedence for
-simulator behavior. The overlay runs independently of those historical files.
+See the [v3 architecture specification](switch_spec.md) for the seven diagrams,
+timing, flow control and hardware assumptions. [Model notes](MODEL.md) cover
+the workload generators and implementation limits.
 
 ## What changed
 

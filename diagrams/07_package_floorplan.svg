@@ -1,166 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 900" font-family="Consolas, monospace">
-  <defs>
-    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-      <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#e2e8f0" stroke-width="0.3"/>
-    </pattern>
-  </defs>
-
-  <rect width="850" height="900" fill="#f8fafc" rx="8"/>
-
-  <!-- Title -->
-  <text x="425" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Package Floor Plan — CoWoS-L (Top View)</text>
-  <text x="425" y="52" text-anchor="middle" font-size="11" fill="#64748b">80 × 90 mm organic RDL interposer • 8 LSI bridges • UCIe-A 32 GT/s</text>
-
-  <!-- Package outline -->
-  <rect x="75" y="75" width="700" height="770" rx="8" fill="white" stroke="#94a3b8" stroke-width="2.5"/>
-  <rect x="75" y="75" width="700" height="770" rx="8" fill="url(#grid)"/>
-
-  <!-- Package dimension labels -->
-  <line x1="60" y1="75" x2="60" y2="845" stroke="#64748b" stroke-width="1"/>
-  <line x1="55" y1="75" x2="65" y2="75" stroke="#64748b" stroke-width="1"/>
-  <line x1="55" y1="845" x2="65" y2="845" stroke="#64748b" stroke-width="1"/>
-  <text x="50" y="465" text-anchor="middle" font-size="10" fill="#64748b" transform="rotate(-90, 50, 465)">90 mm</text>
-
-  <line x1="75" y1="860" x2="775" y2="860" stroke="#64748b" stroke-width="1"/>
-  <line x1="75" y1="855" x2="75" y2="865" stroke="#64748b" stroke-width="1"/>
-  <line x1="775" y1="855" x2="775" y2="865" stroke="#64748b" stroke-width="1"/>
-  <text x="425" y="878" text-anchor="middle" font-size="10" fill="#64748b">80 mm</text>
-
-  <!-- ===== IO_0 (top) ===== -->
-  <rect x="225" y="100" width="400" height="140" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
-  <text x="425" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">IO_0</text>
-  <text x="425" y="150" text-anchor="middle" font-size="10" fill="#1e40af">72 ports • 5nm • 40 MB SRAM</text>
-  <text x="425" y="168" text-anchor="middle" font-size="10" fill="#1e40af">144 SerDes (224G) • ~15 × 8 mm</text>
-
-  <!-- SerDes arrows top (IO_0 external) -->
-  <g>
-    <rect x="240" y="82" width="370" height="12" rx="2" fill="#3b82f6" opacity="0.3"/>
-    <text x="425" y="79" text-anchor="middle" font-size="8" fill="#3b82f6">72 × 400G SerDes → package balls (top edge)</text>
-  </g>
-
-  <!-- ===== IO_1 (bottom) ===== -->
-  <rect x="225" y="700" width="400" height="140" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
-  <text x="425" y="730" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">IO_1</text>
-  <text x="425" y="750" text-anchor="middle" font-size="10" fill="#1e40af">72 ports • 5nm • 40 MB SRAM</text>
-  <text x="425" y="768" text-anchor="middle" font-size="10" fill="#1e40af">144 SerDes (224G) • ~15 × 8 mm</text>
-
-  <g>
-    <rect x="240" y="846" width="370" height="12" rx="2" fill="#3b82f6" opacity="0.3"/>
-    <text x="425" y="871" text-anchor="middle" font-size="8" fill="#3b82f6">72 × 400G SerDes → package balls (bottom edge)</text>
-  </g>
-
-  <!-- ===== IO_2 (left) ===== -->
-  <rect x="95" y="320" width="140" height="300" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
-  <text x="165" y="440" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">IO_2</text>
-  <text x="165" y="460" text-anchor="middle" font-size="10" fill="#1e40af">72 ports</text>
-  <text x="165" y="478" text-anchor="middle" font-size="10" fill="#1e40af">5nm</text>
-  <text x="165" y="496" text-anchor="middle" font-size="10" fill="#1e40af">40 MB</text>
-  <text x="165" y="520" text-anchor="middle" font-size="9" fill="#1e40af">~8 × 15 mm</text>
-
-  <g>
-    <rect x="78" y="335" width="12" height="270" rx="2" fill="#3b82f6" opacity="0.3"/>
-    <text x="72" y="470" text-anchor="middle" font-size="8" fill="#3b82f6" transform="rotate(-90, 72, 470)">72 × 400G SerDes → package balls</text>
-  </g>
-
-  <!-- ===== IO_3 (right) ===== -->
-  <rect x="615" y="320" width="140" height="300" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
-  <text x="685" y="440" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">IO_3</text>
-  <text x="685" y="460" text-anchor="middle" font-size="10" fill="#1e40af">72 ports</text>
-  <text x="685" y="478" text-anchor="middle" font-size="10" fill="#1e40af">5nm</text>
-  <text x="685" y="496" text-anchor="middle" font-size="10" fill="#1e40af">40 MB</text>
-  <text x="685" y="520" text-anchor="middle" font-size="9" fill="#1e40af">~8 × 15 mm</text>
-
-  <g>
-    <rect x="760" y="335" width="12" height="270" rx="2" fill="#3b82f6" opacity="0.3"/>
-    <text x="780" y="470" text-anchor="middle" font-size="8" fill="#3b82f6" transform="rotate(90, 780, 470)">72 × 400G SerDes → package balls</text>
-  </g>
-
-  <!-- ===== CORE_0 (center-left) ===== -->
-  <rect x="270" y="340" width="180" height="150" rx="5" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
-  <text x="360" y="390" text-anchor="middle" font-size="14" font-weight="bold" fill="#9d174d">CORE_0</text>
-  <text x="360" y="410" text-anchor="middle" font-size="10" fill="#9d174d">3nm • 48 MB</text>
-  <text x="360" y="428" text-anchor="middle" font-size="10" fill="#9d174d">Crossbar</text>
-  <text x="360" y="446" text-anchor="middle" font-size="10" fill="#9d174d">iSLIP</text>
-  <text x="360" y="468" text-anchor="middle" font-size="9" fill="#9d174d">~12 × 12 mm</text>
-
-  <!-- ===== CORE_1 (center-right) ===== -->
-  <rect x="400" y="510" width="180" height="150" rx="5" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
-  <text x="490" y="560" text-anchor="middle" font-size="14" font-weight="bold" fill="#9d174d">CORE_1</text>
-  <text x="490" y="580" text-anchor="middle" font-size="10" fill="#9d174d">3nm • 48 MB</text>
-  <text x="490" y="598" text-anchor="middle" font-size="10" fill="#9d174d">Crossbar</text>
-  <text x="490" y="616" text-anchor="middle" font-size="10" fill="#9d174d">iSLIP</text>
-  <text x="490" y="638" text-anchor="middle" font-size="9" fill="#9d174d">~12 × 12 mm</text>
-
-  <!-- ===== LSI BRIDGES (8 total) ===== -->
-  <!-- IO_0 ↔ CORE_0 -->
-  <rect x="295" y="248" width="70" height="28" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="330" y="266" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f">LSI Bridge</text>
-
-  <!-- IO_0 ↔ CORE_1 -->
-  <rect x="435" y="248" width="70" height="28" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="470" y="266" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f">LSI Bridge</text>
-
-  <!-- IO_1 ↔ CORE_0 -->
-  <rect x="295" y="668" width="70" height="28" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="330" y="686" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f">LSI Bridge</text>
-
-  <!-- IO_1 ↔ CORE_1 -->
-  <rect x="435" y="668" width="70" height="28" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="470" y="686" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f">LSI Bridge</text>
-
-  <!-- IO_2 ↔ CORE_0 -->
-  <rect x="240" y="390" width="28" height="55" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="254" y="422" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f" transform="rotate(-90, 254, 422)">LSI Bridge</text>
-
-  <!-- IO_2 ↔ CORE_1 -->
-  <rect x="240" y="540" width="28" height="55" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="254" y="572" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f" transform="rotate(-90, 254, 572)">LSI Bridge</text>
-
-  <!-- IO_3 ↔ CORE_0 -->
-  <rect x="582" y="390" width="28" height="55" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="596" y="422" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f" transform="rotate(90, 596, 422)">LSI Bridge</text>
-
-  <!-- IO_3 ↔ CORE_1 -->
-  <rect x="582" y="540" width="28" height="55" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="596" y="572" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350f" transform="rotate(90, 596, 572)">LSI Bridge</text>
-
-  <!-- UCIe-A labels on bridges -->
-  <text x="330" y="245" text-anchor="middle" font-size="7" fill="#92400e">UCIe-A 7mod</text>
-  <text x="470" y="245" text-anchor="middle" font-size="7" fill="#92400e">UCIe-A 7mod</text>
-  <text x="330" y="702" text-anchor="middle" font-size="7" fill="#92400e">UCIe-A 7mod</text>
-  <text x="470" y="702" text-anchor="middle" font-size="7" fill="#92400e">UCIe-A 7mod</text>
-
-  <!-- Power/ground area labels -->
-  <rect x="290" y="175" width="270" height="15" rx="2" fill="#e2e8f0" opacity="0.5"/>
-  <text x="425" y="186" text-anchor="middle" font-size="8" fill="#64748b">RDL routing + power/ground redistribution</text>
-
-  <rect x="290" y="750" width="270" height="15" rx="2" fill="#e2e8f0" opacity="0.5"/>
-  <text x="425" y="761" text-anchor="middle" font-size="8" fill="#64748b">RDL routing + power/ground redistribution</text>
-
-  <!-- Center area annotation -->
-  <rect x="320" y="495" width="110" height="15" rx="2" fill="#f1f5f9"/>
-  <text x="375" y="506" text-anchor="middle" font-size="8" fill="#64748b">Power/ground</text>
-
-  <!-- Legend -->
-  <rect x="100" y="110" width="110" height="115" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1" opacity="0.95"/>
-  <text x="155" y="128" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">Legend</text>
-  <rect x="110" y="136" width="14" height="10" rx="2" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
-  <text x="130" y="145" font-size="8" fill="#475569">IO chiplet (5nm)</text>
-  <rect x="110" y="152" width="14" height="10" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="1"/>
-  <text x="130" y="161" font-size="8" fill="#475569">Core chiplet (3nm)</text>
-  <rect x="110" y="168" width="14" height="10" rx="2" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
-  <text x="130" y="177" font-size="8" fill="#475569">LSI bridge</text>
-  <rect x="110" y="184" width="14" height="10" rx="2" fill="#3b82f6" opacity="0.3"/>
-  <text x="130" y="193" font-size="8" fill="#475569">SerDes I/O zone</text>
-  <rect x="110" y="200" width="14" height="10" rx="2" fill="#e2e8f0" opacity="0.5"/>
-  <text x="130" y="209" font-size="8" fill="#475569">RDL / PDN</text>
-
-  <!-- Key specs callout -->
-  <rect x="555" y="100" width="195" height="105" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1" opacity="0.95"/>
-  <text x="652" y="118" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">Key Specs</text>
-  <text x="565" y="135" font-size="8" fill="#475569">6 chiplets (4 IO + 2 Core)</text>
-  <text x="565" y="149" font-size="8" fill="#475569">8 LSI bridges (~4×8mm each)</text>
-  <text x="565" y="163" font-size="8" fill="#475569">56 UCIe-A modules total</text>
-  <text x="565" y="177" font-size="8" fill="#475569">~67 mm beachfront (UCIe)</text>
-  <text x="565" y="191" font-size="8" fill="#475569">≤500W TDP • ~80×90mm pkg</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img"><title>Package concept and link budget</title><desc>Logical connectivity only. Die placement, bridges and physical routing require separate validation.</desc>
+<rect x="0" y="0" width="1200" height="600" rx="12" fill="white"/>
+<text x="600" y="37" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#00675F">115.2 Tb/s     /     SWITCH ARCHITECTURE     •     V3     /     FIGURE 07</text>
+<text x="600" y="83" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#142D46">Package concept and link budget</text>
+<text x="600" y="120" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#142D46">Logical connectivity only. Die placement, bridges and physical routing require separate validation.</text>
+<path d="M220 232 L277 232" stroke="#164C95" stroke-width="3"/>
+<path d="M220 232 L277 415" stroke="#00675F" stroke-width="3"/>
+<rect x="42" y="178" width="178" height="108" rx="12" fill="#EAF1F6"/>
+<text x="131" y="223" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">IO 0</text>
+<text x="131" y="253" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">72 ports</text>
+<rect x="277" y="178" width="190" height="108" rx="12" fill="#E5EEFF"/>
+<text x="372" y="223" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Core 0</text>
+<text x="372" y="253" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">4 links</text>
+<path d="M526 232 L467 232" stroke="#164C95" stroke-width="3"/>
+<path d="M526 232 L467 415" stroke="#00675F" stroke-width="3"/>
+<rect x="526" y="178" width="178" height="108" rx="12" fill="#EAF1F6"/>
+<text x="615" y="223" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">IO 1</text>
+<text x="615" y="253" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">72 ports</text>
+<path d="M220 415 L277 232" stroke="#164C95" stroke-width="3"/>
+<path d="M220 415 L277 415" stroke="#00675F" stroke-width="3"/>
+<rect x="42" y="361" width="178" height="108" rx="12" fill="#EAF1F6"/>
+<text x="131" y="406" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">IO 2</text>
+<text x="131" y="436" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">72 ports</text>
+<rect x="277" y="361" width="190" height="108" rx="12" fill="#DCF4EF"/>
+<text x="372" y="406" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#00675F">Core 1</text>
+<text x="372" y="436" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">4 links</text>
+<path d="M526 415 L467 232" stroke="#164C95" stroke-width="3"/>
+<path d="M526 415 L467 415" stroke="#00675F" stroke-width="3"/>
+<rect x="526" y="361" width="178" height="108" rx="12" fill="#EAF1F6"/>
+<text x="615" y="406" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">IO 3</text>
+<text x="615" y="436" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">72 ports</text>
+<rect x="743" y="156" width="422" height="156" rx="12" fill="#E5EEFF"/>
+<text x="954" y="195" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164C95">Illustrative 32 Gb/s lanes</text>
+<text x="954" y="225" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">64 lanes × 32 Gb/s = 2.048 Tb/s</text>
+<text x="954" y="255" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">8 modules per link direction</text>
+<text x="954" y="285" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">16.384 Tb/s gross</text>
+<rect x="743" y="335" width="422" height="156" rx="12" fill="#FFF0D9"/>
+<text x="954" y="374" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#835016">Eight IO–core interfaces</text>
+<text x="954" y="404" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">64 module groups per direction</text>
+<text x="954" y="434" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">No allowance for coding,</text>
+<text x="954" y="464" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#142D46">repair lanes or PHY overhead</text>
+<rect x="30" y="526" width="1140" height="55" rx="12" fill="#142D46"/>
+<text x="600" y="560" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="white">The model sets a gross link rate. It does not establish package fit, power or UCIe compliance.</text>
 </svg>
