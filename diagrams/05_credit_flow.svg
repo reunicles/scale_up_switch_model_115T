@@ -28,5 +28,5 @@
 <text x="600" y="375" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#142D46">Entire admitted path</text>
 <text x="600" y="438" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#142D46">Credit returns after 40 ns</text>
 <rect x="30" y="526" width="1140" height="55" rx="12" fill="#142D46"/>
-<text x="600" y="560" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="white">Disabling the L2 cap still leaves 256 physical destination reservations per port.</text>
+<text x="600" y="560" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="white">Default L2 bounds resident data to 2.25 MiB. Without the cap, reservations still limit it to 9 MiB.</text>
 </svg>

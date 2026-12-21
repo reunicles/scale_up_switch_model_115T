@@ -4,7 +4,7 @@ from math import ceil
 from csv import writer
 
 with open('sweep.csv','w',newline='') as f:
-    out=writer(f)
+    out=writer(f,lineterminator='\n')
     out.writerow('speedup header_B per_link_Gbps width_128B seed offered_pct wire_pct source_end drained'.split())
     for speed in (1,1.14,1.25,1.5,2):
         for h in (0,16):

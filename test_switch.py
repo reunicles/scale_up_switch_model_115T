@@ -62,5 +62,49 @@ class Regression(unittest.TestCase):
         self.assertEqual(r['offered'],r.get('delivered',0)+r['resident']+r['backlog'])
 
 
+    def test_latency_cohort(self):
+        for traffic, delay in [('local',81), ('permutation',82)]:
+            r = self.run_case(traffic=traffic)
+            self.assertGreaterEqual(r['switch_p99'], delay)
+            self.assertEqual(r['transactions_generated'], r['transactions_completed'])
+            self.assertIsNone(r['small_p99'])
+        r = self.run_case(traffic='gather')
+        self.assertEqual(r['small_p99'], r['transaction_p99'])
+
+    def test_credit_only_drain(self):
+        c = Config(ports=3, traffic='local', cycles=30, drain=100,
+                   load=.2, credit_delay=200)
+        r = simulate(c)
+        self.assertEqual(r['offered'], r['delivered'])
+        self.assertGreater(r['credit_returns_pending'], 0)
+        self.assertFalse(r['drained'])
+        self.assertIsNone(r['cell_p99'])
+
+    def test_remote_incast(self):
+        r = self.run_case(traffic='remote_incast', fan=8)
+        self.assertEqual(r['local_cells'], 0)
+        self.assertEqual(r['core0'] + r['core1'], r['delivered'])
+        with self.assertRaises(ValueError):
+            simulate(Config(traffic='remote_incast', ports=2, fan=7))
+
+    def test_fractional_rate_with_header(self):
+        gate = Rate(16384, (128+16)*8)
+        self.assertEqual(sum(gate.step() for _ in range(9)), 128)
+
+    def test_zero_demand(self):
+        r = simulate(Config(load=0, cycles=4))
+        self.assertTrue(r['drained'])
+        self.assertEqual(r['wire'], 0)
+        self.assertEqual(r['transactions_completed'], 0)
+        self.assertIsNone(r['transaction_p99'])
+
+    def test_destination_bound(self):
+        for credits in (0, 1, 16):
+            r = simulate(Config(ports=4, traffic='incast', load=1, cycles=80,
+                                depth=5, port_credits=credits))
+            self.assertEqual(r['resident'], min(credits or 5, 5))
+            self.assertIsNone(r['transaction_p99'])
+
+
 if __name__=='__main__':
     unittest.main()

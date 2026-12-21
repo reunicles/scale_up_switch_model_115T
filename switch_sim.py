@@ -5,7 +5,7 @@ import argparse
 import json
 import random
 
-PATTERNS = 'uniform agentic incast permutation parity remote local hotspot memory moe ring kv gather'.split()
+PATTERNS = 'uniform agentic incast remote_incast permutation parity remote local hotspot memory moe ring kv gather'.split()
 
 
 @dataclass
@@ -49,7 +49,7 @@ class Rate:
 
 
 class Matcher:
-    """Parallel byte lanes. Each lane performs independent iSLIP matching."""
+    """Parallel cell lanes. Each lane performs independent iSLIP matching."""
     def __init__(self, lanes):
         self.grant = [[0]*4 for _ in range(lanes)]
         self.accept = [[0]*4 for _ in range(lanes)]
@@ -126,6 +126,10 @@ def simulate(c):
                c.credit_delay,c.depth,c.fan,c.iterations) > 0
     assert min(c.header,c.port_credits,c.phy,c.replay_every,c.replay_delay,c.drain)>=0
     assert c.pool>=c.cell
+    if c.replay_every and not c.replay_delay:
+        raise ValueError("Replay requires a positive delay")
+    if c.traffic == 'remote_incast' and c.fan > 3*c.ports:
+        raise ValueError("Remote fan-in exceeds the number of remote ports")
     p, size = c.ports, c.cell
     n, bits = 4*p, size*8
     rng = random.Random(c.seed)
@@ -154,7 +158,9 @@ def simulate(c):
     fan = min(n-1,c.fan)
     burst = {'agentic':3.7,'memory':.5+.5*8,'kv':32,'moe':8,'gather':1}
     prob = c.load*400/bits/burst.get(c.traffic,1)
-    port_limit = c.port_credits or 10**18
+    # Round-robin across remote IOs, then advance the port within each IO.
+    remote_sources = {(1+j%3)*p+j//3 for j in range(fan)} if c.traffic=='remote_incast' else set()
+    port_limit = c.port_credits or float('inf')
     time = 0
     flight = Counter()
     for time in range(1,c.cycles+c.drain+1):
@@ -199,7 +205,7 @@ def simulate(c):
                 fabric.append(time-launched[key])
                 if x[6]:
                     app.append(age)
-                    if x[2]==3:
+                    if c.traffic in ('agentic','memory','gather') and x[2]==3:
                         small.append(age)
             del launched[key], admitted_at[key]
             if measuring:
@@ -276,6 +282,8 @@ def simulate(c):
                             sent = True
                             break
                 if sent:
+                    if o==i:
+                        stats['local_cells'] += 1
                     q.popleft()
                     launched[x[:4]] = time
                     used[i] -= size
@@ -288,10 +296,12 @@ def simulate(c):
             q = source[s]
             t = c.traffic
             allowed = (t!='incast' or 0<s<=fan) and (t!='parity' or s<p)
+            if t=='remote_incast':
+                allowed = s in remote_sources
             if time<=c.cycles and allowed and rng.random()<prob:
                 d = (s+rng.randrange(1,n))%n
                 v,count,payload = rng.randrange(6),1,size
-                if t=='incast':
+                if t in ('incast','remote_incast'):
                     d = 0
                 elif t=='parity':
                     d = p+(p%2)+2*s
@@ -321,6 +331,7 @@ def simulate(c):
                 stats['offered'] += count
                 if measuring:
                     stats['generated'] += count
+                    stats['transactions_generated'] += 1
             if not ingress[s].step() or not q or time<blocked_until[s]:
                 continue
             x = q[0]
@@ -368,19 +379,30 @@ def simulate(c):
         if time>=c.cycles and not backlog and not live and not events:
             break
     audit(live, voq, binq, bout, events, pending, l1, l2, reserved, p)
-    for name in ('delivered','offered','admitted','blocked_slots','core0','core1','replays'):
+    assert stats['local_cells']+stats['core0']+stats['core1']+sum(used.values())//size==stats['admitted']
+    if not backlog and not live:
+        assert seq==expected and len(app)==stats['transactions_generated']
+    for name in ('generated','transactions_generated','payload','wire','first_attempts','local_cells','delivered','offered','admitted','blocked_slots','core0','core1','replays'):
         stats.setdefault(name,0)
     window = c.cycles-c.warmup
     cap = n*400*window
+    drained = not (backlog or live or events)
+    def tail(samples):
+        return percentile(samples,.99) if drained else None
+
+    # Whole slots allow a fractional-slot excess over 400 Gb/s on short windows.
+    port_slots = (c.cycles*400)//bits - (c.warmup*400)//bits
+    assert max(delivered.values(),default=0) <= port_slots
     return dict(config=asdict(c),**stats,peaks=dict(peaks),elapsed=time,
                 backlog=backlog,resident=len(live),bank_stalls=bank_stalls,
-                drained=not (backlog or live or events),
+                drained=drained,transactions_completed=len(app),
+                credit_returns_pending=flight['port']+flight['credit'],
                 offered_pct=round(stats['generated']*bits*100/cap,3),
                 wire_pct=round(stats['wire']*bits*100/cap,3),
                 payload_pct=round(stats['payload']*800/cap,3),
                 max_port_gbps=round(max(delivered.values(),default=0)*bits/window,3),
-                switch_p99=percentile(switch,.99),cell_p99=percentile(lat,.99),fabric_p99=percentile(fabric,.99),
-                transaction_p99=percentile(app,.99),small_p99=percentile(small,.99))
+                switch_p99=tail(switch),cell_p99=tail(lat),fabric_p99=tail(fabric),
+                transaction_p99=tail(app),small_p99=tail(small))
 
 
 if __name__=='__main__':

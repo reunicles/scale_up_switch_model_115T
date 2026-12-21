@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img"><title>Four IO chiplets share two parallel cores</title><desc>Each IO serves 72 ports at 400 Gb/s. Both cores reach every IO through independent bidirectional links.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img"><title>Four IO chiplets share two parallel cores</title><desc>Each IO serves 72 full-duplex ports. Both cores reach every IO through bidirectional links.</desc>
 <rect x="0" y="0" width="1200" height="600" rx="12" fill="white"/>
 <text x="600" y="37" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#00675F">115.2 Tb/s     /     SWITCH ARCHITECTURE     •     V3     /     FIGURE 01</text>
 <text x="600" y="83" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#142D46">Four IO chiplets share two parallel cores</text>
-<text x="600" y="120" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#142D46">Each IO serves 72 ports at 400 Gb/s. Both cores reach every IO through independent bidirectional links.</text>
+<text x="600" y="120" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#142D46">Each IO serves 72 full-duplex ports. Both cores reach every IO through bidirectional links.</text>
 <rect x="45" y="159" width="240" height="67" rx="12" fill="#EAF1F6"/>
 <text x="165" y="198.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">Ports 0–71</text>
+<path d="M287 193 l12 -6 v12 Z" fill="#304B62"/>
 <path d="M287 193 L393 193" stroke="#304B62" stroke-width="3"/>
 <path transform="translate(393 193) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
 <rect x="395" y="159" width="280" height="67" rx="12" fill="#E5EEFF"/>
@@ -13,6 +14,7 @@
 <path d="M675 193 L886 410" stroke="#00675F" stroke-width="3"/>
 <rect x="45" y="247" width="240" height="67" rx="12" fill="#EAF1F6"/>
 <text x="165" y="286.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">Ports 72–143</text>
+<path d="M287 281 l12 -6 v12 Z" fill="#304B62"/>
 <path d="M287 281 L393 281" stroke="#304B62" stroke-width="3"/>
 <path transform="translate(393 281) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
 <rect x="395" y="247" width="280" height="67" rx="12" fill="#E5EEFF"/>
@@ -21,6 +23,7 @@
 <path d="M675 281 L886 410" stroke="#00675F" stroke-width="3"/>
 <rect x="45" y="335" width="240" height="67" rx="12" fill="#EAF1F6"/>
 <text x="165" y="374.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">Ports 144–215</text>
+<path d="M287 369 l12 -6 v12 Z" fill="#304B62"/>
 <path d="M287 369 L393 369" stroke="#304B62" stroke-width="3"/>
 <path transform="translate(393 369) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
 <rect x="395" y="335" width="280" height="67" rx="12" fill="#E5EEFF"/>
@@ -29,6 +32,7 @@
 <path d="M675 369 L886 410" stroke="#00675F" stroke-width="3"/>
 <rect x="45" y="423" width="240" height="67" rx="12" fill="#EAF1F6"/>
 <text x="165" y="462.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#304B62">Ports 216–287</text>
+<path d="M287 457 l12 -6 v12 Z" fill="#304B62"/>
 <path d="M287 457 L393 457" stroke="#304B62" stroke-width="3"/>
 <path transform="translate(393 457) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#304B62"/>
 <rect x="395" y="423" width="280" height="67" rx="12" fill="#E5EEFF"/>

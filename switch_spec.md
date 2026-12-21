@@ -93,7 +93,9 @@ external ceiling of that IO. See the [measured comparison](validation_report.md)
 
 ![Four inputs and four outputs with independent crossbar lanes](diagrams/04_core_chiplet_internals.svg)
 
-Each core has 16 input FIFOs indexed by source IO and destination IO. VCs share
+A 4 × 4 core has 16 possible input/output pairs. The four diagonal pairs
+bypass the core. Each input can therefore use three remote FIFOs, for 12
+reachable FIFOs per core. The simulator creates those FIFOs on demand. VCs share
 each FIFO even though dispatch accounts for their credits separately. Each
 destination IO has one shared output FIFO. A full output suppresses requests.
 Output service uses a separate rate gate for each core-to-IO direction.
@@ -148,6 +150,15 @@ establish starvation bounds, deadlock freedom or minimum bandwidth per class.
 | Destination reservations | 288 × 256 × 128 B | 9 MiB |
 | **Nominal payload envelope** | | **187 MiB** |
 
+The default L2 cap bounds all admitted resident data to **2.25 MiB**
+(288 × 64 × 128 B). Outstanding credit returns reduce that bound further.
+Disabling L2 still limits admitted data to 9 MiB through reservations.
+Across 72 destinations, one core output can hold at most 72 × 256 × 128 B
+= 2.25 MiB even with L2 disabled at default depth. The 2.5 MiB output
+limit therefore cannot bind in the default geometry. To exercise saturation,
+increase destination depth and the credit window together, or reduce the
+buffer under test. Source backlog remains unbounded.
+
 These are sizing allowances, not measured simultaneous occupancy. Reservations
 cover outstanding cells that can still be upstream. The model does not allocate
 a separate physical array for every counter. At 64 B, destination storage falls
@@ -178,4 +189,10 @@ delivered + resident. It also checks aggregate credit and occupancy counts.
 Every 64 ticks and at exit the simulator reconstructs live identities and credit
 ownership from queue and pipeline contents. A completed drain requires empty
 sources, no resident cells and no pending events, including credit returns.
-Do not use incomplete traces to claim tail latency or sustained losslessness.
+The report and JSON suppress all tails until data and credit events drain.
+For a nonempty sample of N completed observations, P99 selects index
+floor(0.99 × (N − 1)) in ascending order, starting at zero. Creation after
+warmup determines latency cohort membership. Rate windows exclude drain.
+The regression matrix includes both mixed and remote-only incast, and
+paired gather cases at identical request rates. Neither a finite drain nor an
+aggregate 400 Gb/s result proves stability or per-source fairness.

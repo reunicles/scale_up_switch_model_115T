@@ -49,7 +49,13 @@ These windows refer to existing storage and do not require duplicate SRAM.
 | Remote B_in partitions, 192 × 160 KiB | 30 MiB |
 | Eight shared B_out pools | 20 MiB |
 | 288 destination reservations at 256 × 128 B | 9 MiB |
-| Total modeled maximum | 187 MiB |
+| Nominal provisioned capacity | 187 MiB |
+
+The global destination reservations bound simultaneous admitted data much
+more tightly. With 64 L2 credits per port, at most 288 × 64 × 128 B = 2.25 MiB
+can be resident by default. Disabling the L2 cap leaves a 9 MiB reservation
+bound. Thus the default workload cannot fill even one 32 MiB IO pool.
+The 187 MiB total describes provisioning only.
 
 This excludes descriptor storage, physical pipeline registers, source queues,
 replay storage and ECC. Configurations can exceed a physical budget. At full
@@ -61,7 +67,9 @@ At 400 Gb/s and 240 ns outstanding time, a full-rate 128 B flow needs at least
 ## Workload interpretation
 
 Load is mean slot demand per active source. Incast uses ports 1 through fan,
-targeting port 0. Parity uses only IO 0 and unique remote even outputs.
+targeting port 0. Remote incast targets the same port but selects senders
+cyclically across IOs 1–3, advancing the local port after each group of three.
+Its fan-in cannot exceed three times the number of ports per IO. Parity uses only IO 0 and unique remote even outputs.
 Permutation rotates by one IO. Ring rotates by one port. Hotspot directs a
 20% branch to port 0. MoE uses eight-cell bursts and a 25% branch to IO 0.
 KV uses 32 cells. Gather uses one 64 B payload. Agentic uses 70% single
@@ -74,6 +82,8 @@ do not implement end-to-end workloads or request/response dependencies.
 ## Scope and next validation
 
 The replay option injects a deterministic retry stall before admission.
+With replay enabled, delay must be positive. A retry needs a new ingress
+slot and successful capacity checks after the delay.
 It does not implement ACK/NAK, corruption, replay buffers or link failover.
 The model has eight VC indices but ordinary synthetic traffic uses VC0–5.
 It offers no escape-path proof, minimum-bandwidth contract or protocol-specific
